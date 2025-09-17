@@ -1,0 +1,52 @@
+services:
+  kraken-cpu:
+    build:
+      context: .
+      dockerfile: kraken/cpu/Dockerfile
+    image: kraken:cpu
+    volumes:
+      - ./data:/workspace/data        # input images/PDFs
+      - ./out:/workspace/out          # outputs (txt/hOCR/ALTO/PageXML, etc.)
+      - ./models:/home/app/.kraken    # model cache
+    entrypoint: ["kraken"]
+    command: ["--help"]
+  kraken-gpu:
+    build:
+      context: .
+      dockerfile: docker/gpu/Dockerfile
+    image: kraken:gpu
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: ["gpu"]
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    working_dir: /workspace
+    volumes:
+      - ./data:/workspace/data
+      - ./out:/workspace/out
+      - ./models:/home/app/.kraken
+    entrypoint: ["kraken"]
+    command: ["--help"]
+
+  watcher:
+    build:
+      context: .
+      dockerfile: kraken/cpu/Dockerfile
+    image: kraken:cpu
+    environment:
+      - KRAKEN_MODEL=10.5281/zenodo.7050296
+      - OUTPUT_FORM=alto
+      - DPI=300
+      - DEVICE=cpu  # cpu or cuda
+      - OVERWRITE=false
+    working_dir: /workspace
+    volumes:
+      - ./data:/workspace/data
+      - ./out:/workspace/out
+      - ./models:/home/app/.kraken
+      - ./runner:/workspace/runner
+    entrypoint: ["/workspace/runner/entrypoint.sh"]
+    restart: unless-stopped

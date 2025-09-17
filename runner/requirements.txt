@@ -1,0 +1,4 @@
+kraken==6.0.0
+watchdog==6.0.0
+pdf2img==1.17.0
+pillow==11.3.0
