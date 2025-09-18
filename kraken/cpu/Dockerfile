@@ -16,7 +16,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN pip install --no-cache-dir "kraken[pdf]==${KRAKEN_VERSION}" \
     watchdog==6.0.0 \
     pillow==11.3.0 \
-    pdf2image==1.17.0
+    pdf2image==1.17.0 \
+    kraken
 
 RUN useradd -m -u 1000 app
 USER app

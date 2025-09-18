@@ -5,11 +5,8 @@ services:
       dockerfile: kraken/cpu/Dockerfile
     image: kraken:cpu
     volumes:
-      - ./data:/workspace/data        # input images/PDFs
-      - ./out:/workspace/out          # outputs (txt/hOCR/ALTO/PageXML, etc.)
-      - ./models:/home/app/.kraken    # model cache
-    entrypoint: ["kraken"]
-    command: ["--help"]
+      - ./models:/home/app/.kraken   # model cache (optional)
+    entrypoint: ["bash","-lc","kraken --version"]
   kraken-gpu:
     build:
       context: .
@@ -23,13 +20,9 @@ services:
     runtime: nvidia
     environment:
       - NVIDIA_VISIBLE_DEVICES=all
-    working_dir: /workspace
     volumes:
-      - ./data:/workspace/data
-      - ./out:/workspace/out
       - ./models:/home/app/.kraken
-    entrypoint: ["kraken"]
-    command: ["--help"]
+    entrypoint: ["bash","-lc","kraken --version"]
 
   watcher:
     build:
