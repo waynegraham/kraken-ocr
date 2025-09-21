@@ -24,13 +24,14 @@ def log(msg: str):
     print(f"[watcher] {msg}", flush=True)
 
 def kraken_ocr_image(img_path: Path, out_path: Path, model: Optional[str]) -> None:
-    cmd = ["kraken", "ocr", "-i", str(img_path), str(out_path)]
+    cmd= ["kraken", "-i", str(img_path), str(out_path), "segment", "-bl", "ocr", "-m", "arabic_best.mlmodel"]
+    # cmd = ["kraken", "ocr", "-i", str(img_path), str(out_path)]
     # format
-    if OUTPUT_FORMAT in {"hocr", "alto", "page"}:
-        cmd.extend(["--format", OUTPUT_FORMAT])
+    # if OUTPUT_FORMAT in {"hocr", "alto", "page"}:
+    #     cmd.extend(["-h", OUTPUT_FORMAT])
     # model (if provided)
-    if model:
-        cmd.extend(["--model", model])
+    # if model:
+    #     cmd.extend(["--model", model])
     subprocess.run(cmd, check=True)
 
 def convert_pdf_to_images(pdf_path: Path, tmpdir: Path) -> List[Path]:

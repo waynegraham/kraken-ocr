@@ -30,7 +30,8 @@ services:
       dockerfile: kraken/cpu/Dockerfile
     image: kraken:cpu
     environment:
-      - KRAKEN_MODEL=10.5281/zenodo.7050296
+      # - KRAKEN_MODEL=10.5281/zenodo.7050296
+      - KRAKEN_MODEL=arabic_best.mlmodel
       - OUTPUT_FORM=alto
       - DPI=300
       - DEVICE=cpu  # cpu or cuda
